@@ -22,7 +22,7 @@ for palabra in palabras:
     intentos = 6             
 
     print() 
-    print("¡Nueva palabra!")      
+    print("Nueva palabra")      
 
 # El juego sigue si los intentos son mayores a 0
     while intentos > 0:
@@ -44,7 +44,7 @@ for palabra in palabras:
         #Comprueba si el jugador ganó y Comienza la siguiente parte
 
         if "_" not in mostrar:
-            print("¡Ganaste esta palabra!")
+            print("¡Has Ganado!")
             break
 
         letra = input("Escribe una letra: ").upper()
