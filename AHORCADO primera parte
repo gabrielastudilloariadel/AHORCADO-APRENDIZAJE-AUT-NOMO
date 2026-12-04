@@ -1,6 +1,6 @@
 
 #Lista de Palabras 
-palabras = ["PYTHON", "TOMATE", "PROGRAMACIÓN", "APRENDIZAJE", "AUTONOMO"]
+palabras = ["PYTHON", "TOMATE", "PROGRAMACION", "APRENDIZAJE", "AUTONOMO"]
 
 #Título del Juego y Reglas
 print("     JUEGO DEL AHORCADO   ")
