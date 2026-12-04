@@ -1,0 +1,97 @@
+
+#Lista de Palabras 
+palabras = ["PYTHON", "TOMATE", "PROGRAMACIÓN", "APRENDIZAJE", "AUTONOMO"]
+
+#Título del Juego y Reglas
+print("     JUEGO DEL AHORCADO   ")
+
+
+print()          
+print("REGLAS DEL JUEGO:")
+print("1. Solo puedes ingresar letras, no números.")
+print("2. Cada letra incorrecta te quita un intento.")
+print("3. Si repites una letra, no pierdes intentos.")
+print("Tienes 6 intentos por cada palabra.")
+print()            
+
+
+# Comienzo de cada palabra para adivinar
+
+for palabra in palabras:
+    letras_usadas = ""         
+    intentos = 6             
+
+    print() 
+    print("¡Nueva palabra!")      
+
+# El juego sigue si los intentos son mayores a 0
+    while intentos > 0:
+        mostrar = ""          
+
+
+# Muestra las letras usadas y oculta las que aun faltan
+        for letra in palabra:
+            if letra in letras_usadas:
+                mostrar = mostrar + letra + " "
+            else:
+                mostrar = mostrar + "_ "
+
+        print()
+        print("Palabra:", mostrar)
+        print("Intentos:", intentos)
+        
+        
+        #Comprueba si el jugador ganó y Comienza la siguiente parte
+
+        if "_" not in mostrar:
+            print("¡Ganaste esta palabra!")
+            break
+
+        letra = input("Escribe una letra: ").upper()
+
+        contador = 0
+        
+         # Cuenta el caracter que puso el jugador
+        for caracter in letra:
+            contador = contador + 1 
+
+        if contador == 1:
+            if letra in "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ":
+
+                if letra in letras_usadas:
+                    print("¡Ya utilizaste esa letra!")
+
+                else:
+                    letras_usadas = letras_usadas + letra
+
+                    if letra in palabra:
+                        print("¡Correcto!")
+                    else:
+                        intentos = intentos - 1
+                        print("¡Incorrecto!")
+
+                        if intentos == 3:
+                            print("Te quedan 3 intentos.")
+
+                        if intentos == 2:
+                            print("Te quedan 2 intentos.")
+
+                        if intentos == 1:
+                            print("Te queda 1 intento, ¡cuidado!")        
+                                    
+            else:
+                print("Solo puedes ingresar letras, no números.")
+
+        else:
+            print("Debes ingresar una sola letra.")
+
+    if intentos == 0:
+        print()
+        print("¡Perdiste esta palabra!")
+        print("La palabra era:", palabra)
+        break
+
+print()
+print("¡FIN DEL JUEGO!")
+
+
